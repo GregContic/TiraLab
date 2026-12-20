@@ -4,12 +4,22 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func, Integer
 from .database import Base, engine, get_db
 from .models import Shot
-
+import os
 Base.metadata.create_all(bind=engine)
 app = FastAPI(title="ShotLab API", version="0.1.0")
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
+frontend_url = os.getenv("FRONTEND_URL")
+if frontend_url:
+    allowed_origins.append(frontend_url)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"http://(localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}):5173",
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
