@@ -10,3 +10,251 @@
 .content-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:16px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center}.panel h2{font-size:17px;margin:7px 0 0}.count{font:10px 'DM Mono',monospace;color:#d8ff54;border:1px solid #475332;padding:6px 8px;border-radius:5px}.court{width:100%;max-height:440px;display:block;margin:7px auto 0}.court-fill{fill:#152331;stroke:#465462;stroke-width:1.5}.court-line{fill:none;stroke:#71808d;stroke-width:1.4;opacity:.7}.rim{fill:none;stroke:#ff9d52;stroke-width:3}.shot-made{fill:#d8ff54;stroke:#101820;stroke-width:1.2}.shot-missed{fill:#ff657a;fill-opacity:.75;stroke:#1a1017;stroke-width:1.2}.legend{display:flex;gap:18px;align-items:center;color:#a6b2bf;font-size:11px;border-top:1px solid #263441;padding-top:12px}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:8px;height:8px;border-radius:50%}.legend .made{background:#d8ff54}.legend .missed{background:#ff657a}.legend small{margin-left:auto;color:#68798a;font-size:10px}
 .zones-panel h2{margin-bottom:5px}.zone-list{margin-top:23px}.zone{margin:0 0 19px}.zone-top{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}.zone-top span{font:11px 'DM Mono',monospace;color:#d8ff54}.bar{height:5px;background:#283541;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:#d8ff54;border-radius:9px}.zone small{display:block;color:#7d8b9b;font-size:10px;margin-top:6px}.loading{height:390px;display:grid;place-items:center;color:#91a0af;font-size:13px}.error{background:#3a2024;color:#ffc2c7;padding:12px 15px;border-radius:8px;margin-bottom:16px;font-size:12px}footer{margin-top:25px;color:#758495;font:10px 'DM Mono',monospace;letter-spacing:1px}footer span{float:right;letter-spacing:0}
 @media(max-width:950px){.sidebar{width:190px}.content-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:650px){.sidebar{display:none}.main{padding:25px 16px}.topbar{gap:10px}.top-right{display:none}h1{font-size:26px}.toolbar{flex-wrap:wrap}.toolbar label{flex:1}.toolbar select{min-width:0;width:100%}.refresh{margin-left:0}.metrics{gap:8px}.metric{padding:13px}.metric strong{font-size:24px}.panel{padding:15px}.legend small{display:none}footer span{float:none;display:block;margin-top:8px}}
+
+/* Interactive filters */
+.filters-panel {
+  margin-bottom: 17px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.section-heading h2 {
+  font-size: 17px;
+  margin: 8px 0 5px;
+}
+
+.section-heading .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filter-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+  margin-top: 20px;
+}
+
+.filter-controls label,
+.comparison-player {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #8998a7;
+  font: 500 10px 'DM Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.filter-controls select,
+.comparison-player select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 11px;
+  border-radius: 6px;
+  border: 1px solid #34414d;
+  background: #18232e;
+  color: #edf1f6;
+  font: 500 12px Manrope, sans-serif;
+}
+
+.filter-result {
+  border-top: 1px solid #263441;
+  margin-top: 17px;
+  padding-top: 13px;
+  color: #8795a4;
+  font-size: 11px;
+}
+
+.filter-result strong {
+  color: #d8ff54;
+}
+
+.filter-result span {
+  color: #d8ff54;
+}
+
+.outline-button,
+.text-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 6px;
+  padding: 8px 11px;
+  cursor: pointer;
+  font: 600 11px Manrope, sans-serif;
+}
+
+.outline-button {
+  color: #dce5ed;
+  background: #18232e;
+  border: 1px solid #34414d;
+}
+
+.outline-button:hover {
+  border-color: #d8ff54;
+}
+
+.text-button {
+  color: #d8ff54;
+  background: transparent;
+  border: 0;
+}
+
+/* Player comparison */
+.comparison-panel {
+  margin-top: 17px;
+}
+
+.comparison-selectors {
+  display: grid;
+  grid-template-columns: 1fr 55px 1fr;
+  gap: 15px;
+  align-items: center;
+  margin: 22px 0;
+}
+
+.comparison-player {
+  background: #18232e;
+  border: 1px solid #34414d;
+  border-radius: 8px;
+  padding: 13px;
+}
+
+.comparison-player strong {
+  color: #edf1f6;
+  font: 700 15px Manrope, sans-serif;
+  letter-spacing: 0;
+}
+
+.primary-player {
+  border-color: #56663a;
+}
+
+.versus {
+  display: grid;
+  place-items: center;
+  color: #d8ff54;
+  font: 500 11px 'DM Mono', monospace;
+}
+
+.comparison-table-wrap {
+  overflow-x: auto;
+}
+
+.comparison-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  text-align: left;
+}
+
+.comparison-table th {
+  color: #8191a1;
+  font: 500 10px 'DM Mono', monospace;
+  letter-spacing: 1px;
+  padding: 13px 12px;
+  background: #18232e;
+}
+
+.comparison-table td {
+  color: #c4ced8;
+  padding: 14px 12px;
+  border-bottom: 1px solid #263441;
+}
+
+.comparison-table td:first-child {
+  color: #8e9cab;
+}
+
+.comparison-winner {
+  color: #d8ff54 !important;
+  font-weight: 800;
+}
+
+.winner-mark {
+  color: #d8ff54;
+}
+
+.comparison-courts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  margin-top: 22px;
+}
+
+.comparison-chart {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #263441;
+  border-radius: 8px;
+  background: #101a24;
+}
+
+.comparison-chart .court {
+  max-height: 280px;
+}
+
+.comparison-chart > span {
+  display: block;
+  color: #8998a7;
+  font-size: 10px;
+  text-align: center;
+}
+
+.comparison-empty {
+  padding: 20px 0 5px;
+}
+
+.comparison-loading {
+  height: 130px;
+}
+
+@media (max-width: 850px) {
+  .filter-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .section-heading {
+    flex-direction: column;
+  }
+
+  .filter-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .comparison-selectors {
+    grid-template-columns: 1fr;
+  }
+
+  .versus {
+    padding: 3px;
+  }
+
+  .comparison-courts {
+    grid-template-columns: 1fr;
+  }
+
+  .comparison-table {
+    min-width: 470px;
+  }
+}

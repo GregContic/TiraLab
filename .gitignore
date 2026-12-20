@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Dataset files
+backend/data/*.csv
+backend/data/*.zip
+backend/data/__MACOSX/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Secrets
+.env
+.env.*
+!.env.example
