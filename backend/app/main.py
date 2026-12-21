@@ -35,8 +35,14 @@ def players(db: Session = Depends(get_db)):
     return [r[0] for r in rows]
 
 @app.get("/api/seasons")
-def seasons(db: Session = Depends(get_db)):
-    rows = db.query(Shot.season).distinct().order_by(Shot.season.desc()).all()
+def seasons(player: str = Query(...), db: Session = Depends(get_db)):
+    rows = (
+        db.query(Shot.season)
+        .filter(Shot.player == player)
+        .distinct()
+        .order_by(Shot.season.desc())
+        .all()
+    )
     return [r[0] for r in rows]
 
 @app.get("/api/shots")
