@@ -551,7 +551,7 @@ export default function App() {
             </div>
           </section>
         </div></div>
-
+        </div>
 
         {/* Player comparison */}
         <section className="panel comparison-panel" id="comparison">
