@@ -1,4 +1,4 @@
-const API = import.meta.env.VITE_API_URL || `http://${window.location.hostname}:8000/api`;
+const API = "https://tiralab-api.onrender.com/api";
 
 export type Shot = {
   id: number;
