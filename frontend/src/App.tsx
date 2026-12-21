@@ -317,13 +317,14 @@ export default function App() {
         <div className="dashboard-grid"><div className="dashboard-left">
         {/* Main player and season selectors */}
         <div className="toolbar">
-          <label>
+          <label className="player-picker">
             PLAYER
+            <input className="player-search" type="search" placeholder="Search players..." value={playerSearch} onChange={(e) => setPlayerSearch(e.target.value)} aria-label="Search players" />
             <select
               value={player}
               onChange={(e) => setPlayer(e.target.value)}
             >
-              {players.map((p) => (
+              {matchingPlayers.map((p) => (
                 <option key={p} value={p}>
                   {p}
                 </option>
