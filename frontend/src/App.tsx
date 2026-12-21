@@ -94,6 +94,7 @@ function applyFilters(
 
 export default function App() {
   const [players, setPlayers] = useState<string[]>([]);
+  const [playerSearch, setPlayerSearch] = useState("");
   const [seasons, setSeasons] = useState<string[]>([]);
 
   const [player, setPlayer] = useState("Stephen Curry");
@@ -243,6 +244,11 @@ export default function App() {
     () => calculateZones(filteredShots),
     [filteredShots]
   );
+
+  const matchingPlayers = useMemo(() => {
+    const query = playerSearch.trim().toLowerCase();
+    return players.filter((name) => name.toLowerCase().includes(query));
+  }, [players, playerSearch]);
 
   const availableZones = useMemo(
     () => [...new Set(shots.map((s) => s.zone))].sort(),
@@ -487,8 +493,24 @@ export default function App() {
           />
         </div>
 
+        <section className="panel zones-panel left-zones-panel">
+          <div className="eyebrow">EFFICIENCY BREAKDOWN</div>
+          <h2>Shot zones</h2>
+          <p className="muted">Attempts and conversion by area</p>
+          <div className="zone-list">
+            {zones.map((z) => (
+              <div className="zone" key={z.zone}>
+                <div className="zone-top"><b>{z.zone}</b><span>{pct(z.fg_pct)}</span></div>
+                <div className="bar"><i style={{ width: `${Math.min(z.fg_pct * 100, 100)}%` }} /></div>
+                <small>{z.made} / {z.attempts} made</small>
+              </div>
+            ))}
+            {!zones.length && <p className="muted">No shots match these filters.</p>}
+          </div>
+        </section>
+
         </div><div className="dashboard-right">
-        {/* Shot chart and zone efficiency */}
+        {/* Shot chart */}
         <div className="content-grid">
           <section className="panel chart-panel">
             <div className="panel-head">
@@ -518,38 +540,7 @@ export default function App() {
             </div>
           </section>
 
-          <section className="panel zones-panel">
-            <div className="eyebrow">EFFICIENCY BREAKDOWN</div>
-            <h2>Shot zones</h2>
-            <p className="muted">
-              Attempts and conversion by area
-            </p>
 
-            <div className="zone-list">
-              {zones.map((z) => (
-                <div className="zone" key={z.zone}>
-                  <div className="zone-top">
-                    <b>{z.zone}</b>
-                    <span>{pct(z.fg_pct)}</span>
-                  </div>
-                  <div className="bar">
-                    <i
-                      style={{
-                        width: `${Math.min(z.fg_pct * 100, 100)}%`,
-                      }}
-                    />
-                  </div>
-                  <small>
-                    {z.made} / {z.attempts} made
-                  </small>
-                </div>
-              ))}
-
-              {!zones.length && (
-                <p className="muted">No shots match these filters.</p>
-              )}
-            </div>
-          </section>
         </div></div>
         </div>
 
