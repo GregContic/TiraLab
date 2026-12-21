@@ -116,13 +116,9 @@ export default function App() {
 
   // Load available players and seasons.
   useEffect(() => {
-    Promise.all([
-      getJson<string[]>("/players"),
-      getJson<string[]>("/seasons"),
-    ])
-      .then(([availablePlayers, availableSeasons]) => {
+    getJson<string[]>("/players")
+      .then((availablePlayers) => {
         setPlayers(availablePlayers);
-        setSeasons(availableSeasons);
 
         if (availablePlayers.length) {
           setPlayer(
@@ -138,16 +134,25 @@ export default function App() {
           setComparisonPlayer(defaultComparison);
         }
 
-        if (availableSeasons.length) {
-          setSeason(
-            availableSeasons.includes("2024-25")
-              ? "2024-25"
-              : availableSeasons[0]
-          );
-        }
       })
       .catch((e) => setError(e.message));
   }, []);
+
+  // Only offer seasons in which the selected player has shot records.
+  useEffect(() => {
+    if (!player) return;
+    let active = true;
+    getJson<string[]>(`/seasons?player=${encodeURIComponent(player)}`)
+      .then((availableSeasons) => {
+        if (!active) return;
+        setSeasons(availableSeasons);
+        setSeason((current) => availableSeasons.includes(current)
+          ? current
+          : availableSeasons.includes("2024-25") ? "2024-25" : availableSeasons[0] ?? "");
+      })
+      .catch((e) => { if (active) setError(e.message); });
+    return () => { active = false; };
+  }, [player]);
 
   // Load primary player's shots.
   useEffect(() => {
@@ -274,36 +279,16 @@ export default function App() {
 
   return (
     <main className="shell">
-      <aside className="sidebar">
-        <div className="brand-mark">S</div>
-        <div className="brand">
-          SHOT<span>LAB</span>
-        </div>
-
-        <div className="side-label">WORKSPACE</div>
-
-        <div className="nav active">
-          <Activity size={17} />
-          Shooting overview
-        </div>
-
-        <div className="nav">
-          <Target size={17} />
-          Player profiles
-        </div>
-
-        <div className="nav">
-          <Crosshair size={17} />
-          Shot explorer
-        </div>
-
-        <div className="side-bottom">
-          <div className="live-dot" />
-          LOCAL DATA MODE
-        </div>
-      </aside>
-
-      <section className="main">
+      <header className="site-nav">
+        <div className="site-brand"><div className="brand-mark">S</div><div className="brand">SHOT<span>LAB</span></div></div>
+        <nav className="site-links" aria-label="Main navigation">
+          <a className="selected" href="#overview"><Activity size={15}/> Overview</a>
+          <a href="#comparison"><Users size={15}/> Player comparison</a>
+          <a href="#shot-explorer"><Crosshair size={15}/> Shot explorer</a>
+        </nav>
+        <div className="site-live"><i/> NBA DATA</div>
+      </header>
+      <section className="main" id="overview">
         <header className="topbar">
           <div>
             <div className="eyebrow">
@@ -323,6 +308,7 @@ export default function App() {
           </div>
         </header>
 
+        <div className="dashboard-grid"><div className="dashboard-left">
         {/* Main player and season selectors */}
         <div className="toolbar">
           <label>
@@ -373,7 +359,7 @@ export default function App() {
         )}
 
         {/* Interactive filters */}
-        <section className="panel filters-panel">
+        <section className="panel filters-panel" id="shot-explorer">
           <div className="section-heading">
             <div>
               <div className="eyebrow">
@@ -501,6 +487,7 @@ export default function App() {
           />
         </div>
 
+        </div><div className="dashboard-right">
         {/* Shot chart and zone efficiency */}
         <div className="content-grid">
           <section className="panel chart-panel">
@@ -563,10 +550,11 @@ export default function App() {
               )}
             </div>
           </section>
-        </div>
+        </div></div>
+
 
         {/* Player comparison */}
-        <section className="panel comparison-panel">
+        <section className="panel comparison-panel" id="comparison">
           <div className="section-heading">
             <div>
               <div className="eyebrow">
