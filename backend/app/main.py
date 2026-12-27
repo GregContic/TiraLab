@@ -4,9 +4,11 @@ from sqlalchemy.orm import Session
 from sqlalchemy import func, Integer
 from .database import Base, engine, get_db
 from .models import Shot
+from .analytics import router as analytics_router
 import os
 Base.metadata.create_all(bind=engine)
-app = FastAPI(title="ShotLab API", version="0.1.0")
+app = FastAPI(title="ShotLab API", version="0.2.0")
+app.include_router(analytics_router)
 allowed_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",

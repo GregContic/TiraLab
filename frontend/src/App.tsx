@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 
 import Court from "./court";
+import Analytics from "./Analytics";
 import { getJson, type Shot, type Summary } from "./api";
 
 type Zone = {
@@ -93,6 +94,7 @@ function applyFilters(
 }
 
 export default function App() {
+  const [activeView, setActiveView] = useState<"overview" | "analytics">("overview");
   const [players, setPlayers] = useState<string[]>([]);
   const [playerSearch, setPlayerSearch] = useState("");
   const [seasons, setSeasons] = useState<string[]>([]);
@@ -288,13 +290,14 @@ export default function App() {
       <header className="site-nav">
         <div className="site-brand"><div className="brand-mark">S</div><div className="brand">SHOT<span>LAB</span></div></div>
         <nav className="site-links" aria-label="Main navigation">
-          <a className="selected" href="#overview"><Activity size={15}/> Overview</a>
-          <a href="#comparison"><Users size={15}/> Player comparison</a>
-          <a href="#shot-explorer"><Crosshair size={15}/> Shot explorer</a>
+          <a className={activeView === "overview" ? "selected" : ""} href="#overview" onClick={() => setActiveView("overview")}><Activity size={15}/> Overview</a>
+          <a href="#comparison" onClick={() => setActiveView("overview")}><Users size={15}/> Player comparison</a>
+          <a href="#shot-explorer" onClick={() => setActiveView("overview")}><Crosshair size={15}/> Shot explorer</a>
+          <a className={activeView === "analytics" ? "selected" : ""} href="#analytics" onClick={(e) => { e.preventDefault(); setActiveView("analytics"); }}><TrendingUp size={15}/> Analytics</a>
         </nav>
         <div className="site-live"><i/> NBA DATA</div>
       </header>
-      <section className="main" id="overview">
+      <section className="main" id="overview" style={{ display: activeView === "analytics" ? "none" : undefined }}>
         <header className="topbar">
           <div>
             <div className="eyebrow">
@@ -694,6 +697,7 @@ export default function App() {
           <span>Data source: NBA shot location dataset</span>
         </footer>
       </section>
+      {activeView === "analytics" && <Analytics />}
     </main>
   );
 }
