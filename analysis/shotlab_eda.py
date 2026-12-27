@@ -32,7 +32,7 @@ def load_shots(input_path):
  dup_mask=raw.drop(columns=["__source_file"]).duplicated(); dup=int(dup_mask.sum()); d=d.loc[~dup_mask].copy()
  missingness={k:int(d[k].isna().sum()) for k in REQUIRED}; bad=d[REQUIRED].isna().any(axis=1); dropped=int(bad.sum()); d=d.loc[~bad].copy()
  d["made"]=d.made.astype(bool); d["shot_value"]=d.shot_type.map({"2PT":2,"3PT":3}).astype(int); d["points"]=d.shot_value*d.made.astype(int)
- d["loc_valid"]=d.x.notna()&d.y.notna() if {"x","y"}.issubset(d.columns) else False
+ d["loc_valid"]=d.x.notna()&d.y.notna() if {"x","y"}.issubset(d.columns) else pd.Series(False,index=d.index)
  audit={"source_files":[f.name for f in files],"raw_rows":len(raw),"exact_duplicates_removed":dup,"rows_missing_required_fields_removed":dropped,"missing_required_fields_before_filter":missingness,"clean_rows":len(d),"rows_without_coordinates":int((~d["loc_valid"]).sum()),"coordinate_coverage_pct":round(float(d.loc_valid.mean()*100),2) if len(d) else 0,"seasons":sorted(d.season.astype(str).unique().tolist()),"players":int(d.player.nunique()),"column_mapping":mapping}
  return d.reset_index(drop=True),audit
 def summarize(d,group):

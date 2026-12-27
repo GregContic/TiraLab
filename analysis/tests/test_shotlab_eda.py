@@ -1,6 +1,7 @@
-import tempfile,unittest
+import tempfile,unittest,sys
 from pathlib import Path
 import pandas as pd
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from shotlab_eda import load_shots,analyze,write_outputs
 class EdaTests(unittest.TestCase):
  def setUp(self):
